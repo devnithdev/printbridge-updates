@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PrintBridge - Free Office Network Printing | Print from Phone &amp; PC</title>
-<meta name="description" content="Print from any phone, tablet, or computer to any office printer without installing an app or creating accounts. Free, open-source network printing for Windows and Mac.">
+<meta name="description" content="Print from any phone, tablet, or computer to any office printer without installing an app or creating accounts. Free, open-source network printing for Windows, Mac and Linux.">
 <link rel="canonical" href="https://devnithdev.github.io/printbridge-updates/">
 <meta name="keywords" content="PrintBridge, office printing, network printer, print from phone, google cloud print alternative, print without app, windows print server, mac print server, shared printer">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PrintBridge">
 <meta property="og:url" content="https://devnithdev.github.io/printbridge-updates/">
 <meta property="og:title" content="PrintBridge - Free Office Network Printing | Print from Phone &amp; PC">
-<meta property="og:description" content="Print from any phone or computer to any printer in the office. No phone apps, no accounts. Download for Windows and Mac.">
+<meta property="og:description" content="Print from any phone or computer to any printer in the office. No phone apps, no accounts. Download for Windows, Mac and Linux.">
 <meta property="og:image" content="https://raw.githubusercontent.com/devnithdev/printbridge/main/Source%20code/installer/guide-img/printbridge-badge.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PrintBridge - Free Office Network Printing">
@@ -22,7 +22,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "PrintBridge",
-  "operatingSystem": "Windows 10, Windows 11, macOS 11+",
+  "operatingSystem": "Windows 10, Windows 11, macOS 11+, Ubuntu, Debian, Linux Mint, Raspberry Pi OS",
   "applicationCategory": "BusinessApplication",
   "offers": {
     "@type": "Offer",
@@ -290,7 +290,7 @@
     <p class="meta"><span id="version">Latest version</span><span id="other"></span></p>
 
     <p class="note" id="phone" hidden>
-      PrintBridge is installed on computers. Open this page on the Windows PC or Mac you want to set up.
+      PrintBridge is installed on computers. Open this page on the Windows PC, Mac or Linux computer you want to set up.
       To print from this phone, scan the sign on the office wall instead.
     </p>
   </div>
@@ -309,6 +309,7 @@
     <div class="tabs" role="tablist" aria-label="Choose your computer">
       <button type="button" role="tab" id="tab-win" aria-controls="p-win" aria-selected="true">Windows</button>
       <button type="button" role="tab" id="tab-mac" aria-controls="p-mac" aria-selected="false" tabindex="-1">Mac</button>
+      <button type="button" role="tab" id="tab-linux" aria-controls="p-linux" aria-selected="false" tabindex="-1">Linux</button>
     </div>
 
     <div class="panel" id="p-win" role="tabpanel" aria-labelledby="tab-win">
@@ -328,6 +329,15 @@
         <li><b>Follow the installer</b> and enter your Mac password. A setup page opens in your browser.</li>
         <li><b>Choose what this Mac does</b> and give it a name. On the main computer, tick <b>Make this the only main computer</b> and <b>Give this computer a fixed address</b>.</li>
         <li><b>Press Set up PrintBridge</b> and keep the page open until it says <b>All set</b>.</li>
+      </ol>
+    </div>
+
+    <div class="panel" id="p-linux" role="tabpanel" aria-labelledby="tab-linux" hidden>
+      <ol class="steps">
+        <li><b>Download the package</b> with the button above.<span class="sub">Ubuntu, Debian, Linux Mint, Pop!_OS, Zorin on Intel or AMD. For a Raspberry Pi 4 or 5 (64-bit Raspberry Pi OS) or another ARM64 computer, get <a href="https://github.com/devnithdev/printbridge-updates/releases/latest/download/PrintBridge-linux-arm64.deb">the ARM64 package</a> instead.</span></li>
+        <li><b>Install it:</b> double-click it to open it in the Software app, or in a terminal type <code>sudo apt install ./PrintBridge-linux-x64.deb</code> in the folder you saved it to.</li>
+        <li><b>A setup page opens in your browser.</b> Choose what this computer does and give it a name. On the main computer, tick <b>Make this the only main computer</b> and <b>Give this computer a fixed address</b>.</li>
+        <li><b>Press Set up PrintBridge</b> and keep the page open until it says <b>All set</b>. PrintBridge is then in the app menu.</li>
       </ol>
     </div>
 
@@ -383,13 +393,16 @@
   var BASE = "https://github.com/devnithdev/printbridge-updates/releases/latest/download/";
   var FILES = {
     windows: { url: BASE + "PrintBridgeSetup.exe", label: "Download for Windows", name: "Windows" },
-    mac: { url: BASE + "PrintBridge.pkg", label: "Download for Mac", name: "Mac" }
+    mac: { url: BASE + "PrintBridge.pkg", label: "Download for Mac", name: "Mac" },
+    linux: { url: BASE + "PrintBridge-linux-x64.deb", label: "Download for Linux", name: "Linux" }
   };
+  var ORDER = ["windows", "mac", "linux"];
 
   var ua = navigator.userAgent || "";
   var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
   var isPhone = /iPhone|iPad|iPod|Android/i.test(ua) || (/Mac/.test(platform) && navigator.maxTouchPoints > 1);
-  var system = /Win/i.test(platform + ua) ? "windows" : /Mac/i.test(platform + ua) ? "mac" : null;
+  // (Android says "Linux" too: phones are sorted out above, first.)
+  var system = /Win/i.test(platform + ua) ? "windows" : /Mac/i.test(platform + ua) ? "mac" : /Linux|X11/i.test(platform + ua) ? "linux" : null;
 
   var button = document.getElementById("download");
   var label = document.getElementById("label");
@@ -402,22 +415,30 @@
     return a;
   }
 
+  // " · for Windows, Mac or Linux": each a link, the last joined with "or".
+  function links(keys, lead) {
+    other.append(lead);
+    keys.forEach(function (k, i) {
+      if (i) other.append(i === keys.length - 1 ? " or " : ", ");
+      other.append(link(k));
+    });
+  }
+
   if (isPhone) {
     document.getElementById("phone").hidden = false;
     label.textContent = "See all downloads";
-    other.append(" · for ", link("windows"), " or ", link("mac"));
+    links(ORDER, " · for ");
   } else if (system) {
-    var alt = system === "windows" ? "mac" : "windows";
     button.href = FILES[system].url;
     label.textContent = FILES[system].label;
-    other.append(" · also for ", link(alt));
+    links(ORDER.filter(function (k) { return k !== system; }), " · also for ");
   } else {
     label.textContent = "See all downloads";
-    other.append(" · for ", link("windows"), " or ", link("mac"));
+    links(ORDER, " · for ");
   }
 
   // --- How to install: Windows / Mac tabs (the visitor's system first) -----
-  var tabs = { windows: ["tab-win", "p-win"], mac: ["tab-mac", "p-mac"] };
+  var tabs = { windows: ["tab-win", "p-win"], mac: ["tab-mac", "p-mac"], linux: ["tab-linux", "p-linux"] };
   function showTab(key) {
     Object.keys(tabs).forEach(function (k) {
       var on = k === key;
@@ -428,15 +449,18 @@
   }
   document.getElementById("tab-win").addEventListener("click", function () { showTab("windows"); });
   document.getElementById("tab-mac").addEventListener("click", function () { showTab("mac"); });
+  document.getElementById("tab-linux").addEventListener("click", function () { showTab("linux"); });
   document.querySelector(".tabs").addEventListener("keydown", function (e) {
     if (["ArrowLeft", "ArrowRight", "Home", "End"].indexOf(e.key) === -1) return;
     e.preventDefault();
-    var next = e.key === "Home" ? "windows" : e.key === "End" ? "mac"
-      : document.getElementById("tab-win").getAttribute("aria-selected") === "true" ? "mac" : "windows";
+    var now = ORDER.filter(function (k) { return document.getElementById(tabs[k][0]).getAttribute("aria-selected") === "true"; })[0] || "windows";
+    var at = ORDER.indexOf(now);
+    var next = e.key === "Home" ? ORDER[0] : e.key === "End" ? ORDER[ORDER.length - 1]
+      : ORDER[(at + (e.key === "ArrowRight" ? 1 : ORDER.length - 1)) % ORDER.length];
     showTab(next);
     document.getElementById(tabs[next][0]).focus();
   });
-  if (system === "mac" && !isPhone) showTab("mac");
+  if (system && system !== "windows" && !isPhone) showTab(system);
 
   // --- the version number (just for show; the button works without it) -----
   fetch("https://api.github.com/repos/devnithdev/printbridge-updates/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
