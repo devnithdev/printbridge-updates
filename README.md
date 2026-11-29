@@ -4,7 +4,7 @@
 
 ### Print from any phone or computer to any printer in the office.
 
-No app to install on phones, no accounts. ☕ by [@devnithdev](https://github.com/devnithdev).
+No app to install on phones, no accounts. <img src="devnith-logo.png" width="16" height="16" alt=""> by [@devnithdev](https://github.com/devnithdev).
 
 <br>
 
