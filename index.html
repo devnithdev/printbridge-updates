@@ -111,6 +111,7 @@
   .theme:hover { border-color: var(--brand-text); }
   .theme:focus-visible { outline: 2px solid var(--brand-text); outline-offset: 2px; }
   .theme svg { width: 18px; height: 18px; }
+  @media (max-width: 860px) { .theme { position: absolute; } }
   /* Like the print page: the button shows what it switches to (moon in light mode). */
   .theme .sun { display: none; }
   :root[data-dark] .theme .moon { display: none; }
