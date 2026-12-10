@@ -32,7 +32,7 @@
   "description": "Print from any phone, tablet, or computer to any printer in the office. One main computer runs the printing page, computers with printers share them, and everyone prints from a browser or virtual printer with no apps or accounts.",
   "url": "https://devnithdev.github.io/printbridge-updates/",
   "downloadUrl": "https://github.com/devnithdev/printbridge-updates/releases/latest",
-  "softwareVersion": "4.2.30",
+  "softwareVersion": "4.2.31",
   "license": "https://opensource.org/licenses/MIT",
   "author": {
     "@type": "Person",
@@ -152,21 +152,6 @@
   .order { margin: 14px 0 0; font-size: 14px; color: var(--soft); }
   .order b { color: var(--ink); font-weight: 600; }
 
-  .faq { border-top: 1px solid var(--line); }
-  .faq details { border-bottom: 1px solid var(--line); }
-  .faq summary {
-    list-style: none; cursor: pointer; padding: 16px 36px 16px 2px; position: relative;
-    font-weight: 600;
-  }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after {
-    content: ""; position: absolute; right: 8px; top: 50%; width: 9px; height: 9px;
-    border-right: 2px solid var(--soft); border-bottom: 2px solid var(--soft);
-    transform: translateY(-70%) rotate(45deg); transition: transform .2s;
-  }
-  .faq details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
-  .faq summary:focus-visible { outline: 2px solid var(--brand-text); outline-offset: 2px; border-radius: 4px; }
-  .faq p { margin: 0 0 16px; color: var(--soft); padding-right: 24px; }
   .faq-link {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
     background: var(--card); border: 1px solid var(--line); border-radius: 14px;
