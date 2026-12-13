@@ -32,7 +32,7 @@
   "description": "Print from any phone, tablet, or computer to any printer in the office. One main computer runs the printing page, computers with printers share them, and everyone prints from a browser or virtual printer with no apps or accounts.",
   "url": "https://devnithdev.github.io/printbridge-updates/",
   "downloadUrl": "https://github.com/devnithdev/printbridge-updates/releases/latest",
-  "softwareVersion": "4.2.31",
+  "softwareVersion": "4.2.32",
   "license": "https://opensource.org/licenses/MIT",
   "author": {
     "@type": "Person",
@@ -243,9 +243,10 @@
   .video { position: relative; padding-top: 56.25%; border-radius: 12px; overflow: hidden; background: #000; }
   .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   /* Language picker, top left (lang.js) */
-  .lang-pick { position: absolute; top: 22px; left: 16px; display: flex; align-items: center; gap: 6px; color: var(--ink); z-index: 2; }
-  .lang-pick select { font: inherit; font-size: 14px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); max-width: 46vw; }
+  .lang-pick { position: absolute; top: 22px; left: 16px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; max-width: calc(100vw - 84px); color: var(--ink); z-index: 2; }
+  .lang-pick select { font: inherit; font-size: 14px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); max-width: 100%; }
   .lang-label { display: inline-flex; }
+  .lang-note { font-size: 12px; color: var(--soft); width: 100%; }
   body { top: 0 !important; }
   body > .skiptranslate, iframe.skiptranslate, #goog-gt-tt, .goog-te-banner-frame { display: none !important; }
 </style>
