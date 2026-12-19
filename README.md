@@ -57,4 +57,4 @@ It only installs a release whose `latest.json` is signed with PrintBridge’s ow
 
 ## Source code & license
 
-This repository holds the download page, the installers, and the signed update files. The full source code is open source at **[devnithdev/printbridge](https://github.com/devnithdev/printbridge)** under the [MIT License](LICENSE).
+This repository holds the download page, the installers, and the signed update files. The full source code is open source at **[devnithdev/printbridge](https://github.com/devnithdev/printbridge)** under the [GNU Affero General Public License](LICENSE), version 3 or any later version. (Versions up to 4.2.33 were released under the MIT License.)
