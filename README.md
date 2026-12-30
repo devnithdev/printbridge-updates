@@ -24,6 +24,10 @@ No app to install on phones, no accounts. <img src="devnith-logo.png" width="16"
 | **Live print queue** | **Printable wall QR sign** |
 | <img src="https://raw.githubusercontent.com/devnithdev/printbridge/main/Source%20code/installer/guide-img/screen-queue.png" alt="Live print queue" width="300"> | <img src="https://raw.githubusercontent.com/devnithdev/printbridge/main/Source%20code/installer/proposal-img/f-poster.png" alt="Wall QR sign for phones" width="360"> |
 
+**Several files at once: choose once for all, or click one file to change only that one**
+
+<img src="https://raw.githubusercontent.com/devnithdev/printbridge/main/Source%20code/installer/guide-img/screen-several.png" alt="Printing five files with one set of settings" width="640">
+
 ---
 
 ## Highlights
