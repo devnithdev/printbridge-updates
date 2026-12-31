@@ -32,8 +32,8 @@ Phones don't need an app, and nobody needs an account. <img src="devnith-logo.pn
 
 ## Highlights
 
-* **Zero-install mobile printing**: Scan the QR code on the office wall and print directly from Safari, Chrome, or any mobile browser on iPhone, iPad, and Android. No apps or accounts needed.
-* **Google Cloud Print alternative**: Keeps all printing local to your office Wi-Fi network. No cloud subscriptions, external accounts, or documents leaving your building.
+* **Zero-install mobile printing**: Scan the QR code on the office wall and print directly from Safari, Chrome, or any mobile browser on iPhone, iPad, and Android. People don't need an app or an account.
+* **Google Cloud Print alternative**: Keeps all printing on your office Wi-Fi network, without a cloud subscription or outside accounts. Documents only leave your building if you turn on the optional drop page.
 * **Cross-platform**: Seamlessly connects Windows 10/11 and macOS (Apple Silicon & Intel) machines across the local network.
 * **Smart print preview & queue**: Visual preview, printer cards with maker, kind and colour, and live queue tracking. A print goes only to the printer you chose, unless you tick the back-up printer option.
 * **Your language**: Sinhala and Tamil first, and more, on the printing page and this download page.
